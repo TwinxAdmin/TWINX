@@ -7,6 +7,8 @@ import CookieBanner from "@/components/analytics/CookieBanner";
 import MetaPixel from "@/components/analytics/MetaPixel";
 import SmartsuppChat from "@/components/SmartsuppChat";
 import ContactFab from "@/components/contact/ContactFab";
+import TwinxChat from "@/components/chat/TwinxChat";
+import { chatConfigured } from "@/lib/chat-server";
 
 const sans = Inter({
   variable: "--font-sans",
@@ -41,6 +43,8 @@ export default function RootLayout({
         <CookieBanner />
         <SmartsuppChat />
         <ContactFab />
+        {/* TWINX Chat (10. lépés): csak ha a CHATER_URL és a CHATER_SECRET be van állítva; a jogosultságot a /api/chat dönti el. */}
+        {chatConfigured() && <TwinxChat />}
       </body>
     </html>
   );

@@ -3,6 +3,37 @@
 Minden lépés végén egy bejegyzés. Márk bemásolja a tervező projektbe, ott kerül átvezetésre a terv.
 Sablon: `docs/terv/VISSZAJELZES.md`.
 
+## 2026-11-30 – 10. lépés, kiegészítés: fix kérdések a beviteli mező fölött
+Melyik beszélgetés: Fejlesztés
+Márk tesztje (próba-végponttal) működött. Módosítás (`TwinxChat.tsx`): a 4 kezdőkérdés kicsi, visszafogott sávban a
+szövegmező fölött áll (12 px); ami nem fér a sorba, az FÖLÉ törik (flex-wrap-reverse). A kattintott vagy szó szerint beírt
+kérdés láthatatlanná válik, de a helyét megtartja, így a többi nem mozdul; ha mind elfogyott, a sáv eltűnik. Az API `suggestions` mezőjét most nem jelenítjük meg. `tsc`, `eslint` hibamentes.
+
+## 2026-11-30 – 10. lépés: TWINX Chat – chat-gomb és chat-ablak (D78, terv 35)
+Melyik beszélgetés: Fejlesztés
+Terv, amiből dolgoztunk: Márk üzenete (terv 35, 1–4. szakasz); a `docs/terv/35` még nincs a repóban (következő exporttal jön).
+Elkészült:
+- `src/components/chat/TwinxChat.tsx` (új): „TWINX Chat" gomb a Kapcsolat gomb fölött (bottom 146 px / mobilon 206 px),
+  sötét kapszula, 3 mp-es réz peremfény-pulzálás; ablak desktopon 380×560 (kisebb képernyőn levágva), mobilon alulról
+  felcsúszó lap. Üdvözlés, 4 kezdőkérdés, utána a `suggestions`; Enter küld, Shift+Enter új sor; „gépel…"; ask_lead →
+  név / cég / telefon / e-mail + kötelező hozzájárulás (link: /adatkezeles); lead_saved → „Köszönjük! Hamarosan keresünk.";
+  hiba / fallback → tartalék szöveg. role="dialog", Esc zár, fókusz a szövegmezőbe, aria-live lista, reduced-motion.
+  GA4: chat_open, chat_message, chat_lead_submit.
+- `src/app/api/chat/route.ts` (új): GET → { enabled }; POST → admin-ellenőrzés (különben 403) → validáció (üzenet ≤1000,
+  lead-formátum, consent csak true, consent_version a szerver szerint = LEGAL_VERSION) → 10 üzenet/perc/munkamenet →
+  továbbítás `{CHATER_URL}/chater/chat`, `X-Chater-Secret`, 20 mp időkorlát → a válasz megtisztítva; hibánál fallback.
+- `src/lib/chat-server.ts` (új, csak szerver): konfiguráció, jogosultság, sebességkorlát. `src/lib/chat-copy.ts` (új): szövegek.
+- `src/app/layout.tsx`: a chat csak akkor renderelődik, ha a két változó be van állítva.
+- `src/components/TermsGate.tsx`: az elfogadó kártya feljebb került (202 / 264 px), hogy ne takarja a chat-gombot.
+- `scripts/chat-mock.mjs` (új): helyi próba-végpont a felület teszteléséhez, amíg az ügynök-végpont el nem készül.
+Környezeti változók (érték nélkül): `CHATER_URL`, `CHATER_SECRET`, `CHAT_VISIBILITY` (nem kötelező; "admin" | "public").
+Láthatósági kapcsoló: `src/lib/chat-server.ts` → `CHAT_VISIBILITY` (a `CHAT_VISIBILITY` környezeti változóból, alap: admin).
+Adatbázis: nincs migráció, a twinx.hu-n semmi nem íródik.
+Eltérés / jelzés: a fallback-szövegben a két telefonszám szerepel (terv 35 szerint) — ez eltér a korábbi „telefonszámot ne
+adjunk ki" iránytól; csere: `chat-copy.ts` → `CHAT_COPY.fallback`. A sebességkorlát memóriás (szerverpéldányonként).
+Ellenőrzés: `tsc`, `eslint` hibamentes; próba-végpont curl-lel (helyes titok → válasz, rossz titok → 401). Build, böngészős
+teszt és képernyőképek Márknál (a Chrome-bővítmény nem kapcsolódott).
+
 ## 2026-11-28 – Hero-gombok egy sorban, felirat „TWINX AI"
 Melyik beszélgetés: Fejlesztés
 Elkészült: a harmadik gomb felirata „TWINX AI" (`APPSTORE_INFO.button`). Mindhárom gomb kompakt: 58 px magas, 16 px oldalsó

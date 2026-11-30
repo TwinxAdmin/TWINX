@@ -61,10 +61,10 @@ export default function TermsGate({ updated, admin = false }: { updated: boolean
 
   const title = updated ? "Frissítettük az ÁSZF-et és az Adatkezelési tájékoztatót." : "Még egy lépés a használat előtt";
 
-  // Kis kártya a bal alsó sarokban (Márk kérése 2026-11-27), a lebegő „Kapcsolat" gomb fölött; nincs elsötétítés.
+  // Kis kártya a bal alsó sarokban (Márk kérése 2026-11-27), a lebegő „Kapcsolat" és „TWINX Chat" gomb fölött; nincs elsötétítés.
   return (
     <div role={admin ? "status" : "dialog"} aria-label="ÁSZF és Adatkezelési tájékoztató elfogadása"
-      className="fixed bottom-[212px] left-3 right-3 z-[90] rounded-2xl border border-b-line bg-b-bg p-4 text-b-ink shadow-b-lg md:bottom-[148px] md:right-auto md:w-[360px]">
+      className="fixed bottom-[264px] left-3 right-3 z-[90] rounded-2xl border border-b-line bg-b-bg p-4 text-b-ink shadow-b-lg md:bottom-[202px] md:right-auto md:w-[360px]">
       <p className="text-[15px] font-semibold leading-snug">{title}</p>
       <p className="mt-1.5 text-[13px] leading-relaxed text-b-ink-2">
         {admin

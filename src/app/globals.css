@@ -584,3 +584,31 @@ body {
     inset 0 0 40px rgba(255, 140, 90, 0.06);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
+
+/* TWINX Chat (10. lépés, D78): gomb a „Kapcsolat" gomb FÖLÖTT (44 px gomb + 10 px rés), ugyanaz a kapszula-méret.
+   Sötét alap, réz perem; a fény (::before) 3 mp alatt izzik és halványul — a méret nem változik. */
+.twx-chat-fab {
+  left: 12px; bottom: 146px; isolation: isolate;
+  background: #241b14; color: var(--color-b-on-dark);
+  border: 1px solid rgba(255, 154, 126, 0.55);
+  box-shadow: 0 10px 26px rgba(28, 24, 21, .28);
+  transition: border-color .2s, background-color .2s;
+}
+@media (max-width: 767px) { .twx-chat-fab { bottom: 206px; } }
+.twx-chat-fab::before {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; z-index: -1; pointer-events: none;
+  box-shadow: 0 0 8px 1px rgba(255, 122, 79, 0.55), inset 0 0 12px rgba(255, 150, 100, 0.3);
+  opacity: .3; animation: twx-glow-pulse 3s ease-in-out infinite;
+}
+.twx-chat-fab:hover { background: #2e231a; border-color: rgba(255, 170, 140, 0.85); }
+.twx-chat-fab:hover::before { animation: none; opacity: 1; }
+.twx-chat-fab:focus-visible { outline: 2px solid var(--color-b-accent-on-dark); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .twx-chat-fab::before { animation: none; opacity: .65; } }
+
+/* TWINX Chat ablak: a TWINX AI felugró ablakával azonos, sötét, meleg felület réz peremmel és narancs fényudvarral. */
+.twx-chat-panel {
+  background: rgba(32, 24, 18, 0.96);
+  border: 1px solid rgba(214, 140, 92, 0.5);
+  box-shadow: 0 0 50px rgba(255, 122, 79, 0.16), 0 24px 70px rgba(0, 0, 0, 0.5), inset 0 0 40px rgba(255, 140, 90, 0.05);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
