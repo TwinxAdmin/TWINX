@@ -78,6 +78,12 @@ Minden egyetlen domain alatt fut, Next.js **Route Groups** használatával:
 - **Legördülők és dátumválasztók:** a TWINX-stílusú `SelectField` / `DateField` (sötét felületen `tone="dark"`), natív `<select>` nem.
 - Egy irodai / megosztási felületnél mindig gondold végig a **jogosultságot** szerveroldalon is (RLS + API-ellenőrzés).
 
+## Supabase-skillek
+- `.claude/skills/supabase/` és `.claude/skills/supabase-postgres-best-practices/` (a Supabase hivatalos skilljei, MIT licenc):
+  adatbázis- és Supabase-munka előtt használd őket.
+- Ha bármiben eltérnek a TWINX szabályaitól, a mieink érvényesek: csak additív, visszafordítható migráció down szkripttel
+  és előtte mentéssel (D51); RLS minden táblán; a böngészőben nincs titkos kulcs; a service_role kulcs egyik ügynökhöz sem kerül.
+
 ## Ellenőrzés minden lépés után
 - `npx tsc --noEmit` és `npx eslint <érintett fájlok>` legyen hibamentes (a már meglévő, nem érintett hibákat jelezd, ne javítsd kérés nélkül).
 - Ha futtatható: `npm run build`, és a felületet nézd meg a fejlesztői szerveren (`npm run dev`).

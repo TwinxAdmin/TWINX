@@ -19,9 +19,10 @@ import GlassOrbs from "@/components/site/b/GlassOrbs";
 import TimeSkyline from "@/components/site/b/TimeSkyline";
 import TwinxStamp from "@/components/site/b/TwinxStamp";
 import AppstoreButton from "@/components/site/b/AppstoreButton";
+import RunPlaceCards from "@/components/site/b/RunPlaceCards";
 import { bookingsOpenFor, getSiteViewer } from "@/lib/site-preview";
 import { SITE_LINKS } from "@/lib/site";
-import { GDN_SHOWCASE, HOW_STEPS, RUN_PLACES, WHAT_IS_MODULE } from "@/lib/site-copy";
+import { GDN_SHOWCASE, HOW_STEPS, WHAT_IS_MODULE } from "@/lib/site-copy";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -115,23 +116,14 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* ===== 6) HOL FUT A MODUL — 4 fix méretű kártya, az első „Ajánlott kezdés" ===== */}
+      {/* ===== 6) HOL FUT A MODUL — 3 fix méretű, egyenrangú kártya (11. lépés, D80; Márk döntése 2026-12-04;
+          „Ajánlott kezdés" címke nincs). Desktopon egy sorban, tableten 2 + 1 középre igazítva, mobilon egymás alatt; egységes magasság.
+          Kattintásra felugró ablak a bővebb leírással (RunPlaceCards, 2026-12-04). ===== */}
       <section className="mx-auto max-w-[1100px] px-4 pb-10 pt-12 sm:px-8">
         <Reveal>
           <h2 className="font-display mb-[26px] text-[28px] font-bold tracking-[-0.6px] sm:text-[34px]">Hol fut a modul?</h2>
         </Reveal>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {RUN_PLACES.map((p, i) => (
-            <Reveal key={p.title} delay={i * 0.06} className="h-full">
-              <div className={`h-[176px] overflow-hidden rounded-[18px] border-[1.5px] p-[22px] ${p.featured ? "border-b-accent bg-b-accent-tint" : "border-b-line bg-b-card"}`}>
-                {/* Fix magasságú címke-hely: a kártyák címei egy vonalban maradnak. */}
-                <p className="h-[22px] text-[11px] font-semibold uppercase tracking-[1px] text-b-accent-ink">{p.featured ? "Ajánlott kezdés" : ""}</p>
-                <h3 className="mb-2 mt-1 text-lg font-semibold">{p.title}</h3>
-                <p className="text-sm leading-normal text-b-ink-2">{p.text}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+        <RunPlaceCards />
       </section>
 
       {/* ===== 7) REFERENCIÁK — a GDN Mandalának fejlesztett modulok, interaktív bemutatóval ===== */}

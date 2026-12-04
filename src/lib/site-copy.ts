@@ -21,7 +21,7 @@ export const WHAT_IS_MODULE = {
   title: "Egy eszköz, ami pontosan a te munkafolyamatodra épül.",
   paragraphs: [
     "Az egyedi modul egy olyan program, amely a te cégednek egy konkrét, ismétlődő feladatát végzi el. Nem általános szoftver, amihez alkalmazkodnod kell: mi alkalmazkodunk hozzád.",
-    "A kollégáid a saját fiókjukkal használják, ott, ahol neked a legjobb: a TWINX oldalán, saját appban vagy ahol már dolgoztok.",
+    "A kollégáid a saját fiókjukkal használják, ott, ahol neked a legjobb: a TWINX oldalán, asztali appként a cégetek gépein vagy a saját weboldalatokba építve.",
   ],
 };
 
@@ -32,13 +32,45 @@ export const HOW_STEPS = [
   { title: "Használod.", text: "A modul ott fut, ahol neked a legjobb." },
 ];
 
-/** Hol fut a modul (terv 11 / 3.4) — 4 fix méretű kártya, az első „Ajánlott kezdés". */
-export const RUN_PLACES = [
-  { title: "A TWINX oldalán", text: "A kollégáid a saját fiókjukkal belépnek, külön app vagy weblap nélkül.", featured: true },
-  { title: "Saját app vagy oldal", text: "Megépítjük neked, a te arculatoddal." },
-  { title: "A saját weboldaladba építve", text: "Ha hozzáférést adsz, beépítjük." },
-  { title: "Ahol már dolgozol", text: "Telegramban, Slackben vagy Excelben." },
+/** Hol fut a modul (terv 11 / 3.4; 11. lépés, D80). Márk döntése 2026-12-04: a „Saját app vagy oldal" helyére az
+ *  „Asztali app a cégednek" került, az „Ahol már dolgozol" kikerült → 3 fix méretű, egyenrangú kártya (az „Ajánlott kezdés" címke Márk kérésére kikerült).
+ *  `icon`: kis ikon a címke-sorban (most csak az asztali appnál). */
+export const RUN_PLACES: { title: string; text: string; details: string[]; featured?: boolean; icon?: "desktop" }[] = [
+  {
+    title: "A TWINX oldalán",
+    text: "A kollégáid a saját fiókjukkal belépnek, külön app vagy weblap nélkül.",
+    details: [
+      "A modul a TWINX oldalán fut, a cégetek saját fiókjában. A kollégáid a saját belépésükkel érik el böngészőből, külön telepítés nélkül.",
+      "Te döntöd el, ki mit láthat és használhat, a közös munkák pedig egy helyen maradnak, így mindenki ugyanabból dolgozik.",
+      "A frissítést és a karbantartást mi intézzük, nektek ezzel nincs teendőtök. Ha a modul bővül, az új részek ugyanitt jelennek meg.",
+      "Hogy nálatok ez hogyan nézne ki, az ingyenes felmérésen megmutatjuk.",
+    ],
+  },
+  {
+    title: "Asztali app a cégednek",
+    text: "Megépítjük nektek asztali alkalmazásként. Amikor működik, átadjuk, és minden kolléga telepítheti a saját gépére. Onnantól a tiétek.",
+    details: [
+      "A modult önálló asztali alkalmazásként építjük meg a cégednek. Amikor elkészült és működik, átadjuk nektek.",
+      "Minden kolléga telepítheti a saját gépére, és onnantól úgy indítja, mint bármelyik megszokott programját. Az alkalmazás a tiétek.",
+      "Akkor jó választás, ha a csapat szívesebben dolgozik külön programban, mint böngészőben.",
+      "Hogy milyen gépeken és hogyan használjátok, azt az ingyenes felmérésen beszéljük át.",
+    ],
+    icon: "desktop",
+  },
+  {
+    title: "A saját weboldaladba építve",
+    text: "Ha hozzáférést adsz, beépítjük.",
+    details: [
+      "Ha már van weboldalad vagy belső felületed, a modult oda építjük be, így ott használjátok, ahol eddig is dolgoztatok.",
+      "Ehhez hozzáférést kérünk a weboldaladhoz. A beépítést mi végezzük, és előtte egyeztetjük veled, hová kerüljön és hogyan nézzen ki, hogy illeszkedjen az oldalad arculatához.",
+      "Csak az fér hozzá, akinek ti hozzáférést adtok.",
+      "Hogy a te oldaladon ez hogyan oldható meg, az ingyenes felmérésen nézzük meg.",
+    ],
+  },
 ];
+
+/** A „Hol fut a modul?" kártyák alján lévő kis sor (a kártyára kattintva bővebb leírás nyílik). */
+export const RUN_PLACE_MORE = "Kattints, és olvass róla bővebben";
 
 /**
  * Referenciák (terv 11 / 3.6): az ingatlanos modulok, működő példaként. `image`: valódi képernyőkép / eredmény a
@@ -118,7 +150,7 @@ export const REFERENCE_CARDS: { title: string; text: string; image?: string; con
 export const APPSTORE_INFO = {
   button: "TWINX AI",
   title: "Mi az AI-Appstore?",
-  text: "A TWINX AI-Appstore nem egy kész alkalmazásokkal teli bolt: itt a te cégednek készülő AI-modulok kapnak helyet. Egy ingyenes felmérésen megnézzük, hol megy el a legtöbb idő a napi munkádban. Erre építünk egy modult, amely egy konkrét, ismétlődő feladatot végez el helyetted, például ajánlatot ír, hirdetést ellenőriz vagy dokumentumot dolgoz fel. A modult a saját folyamatodhoz és kéréseidhez igazítjuk, nem neked kell alkalmazkodnod hozzá. Ha elkészült, a kollégáid a saját fiókjukkal érik el a TWINX oldalán, külön telepítés nélkül. Ha neked úgy kényelmesebb, saját appba, a weboldaladba vagy oda építjük, ahol már dolgoztok. Az adataidat biztonságosan kezeljük, és csak az láthatja őket, akinek hozzáférést adsz. A modul később bővíthető, ahogy a céged igényei nőnek. Az ajánlatot a felmérés után kapod, kötelezettség nélkül.",
+  text: "A TWINX AI-Appstore nem egy kész alkalmazásokkal teli bolt: itt a te cégednek készülő AI-modulok kapnak helyet. Egy ingyenes felmérésen megnézzük, hol megy el a legtöbb idő a napi munkádban. Erre építünk egy modult, amely egy konkrét, ismétlődő feladatot végez el helyetted, például ajánlatot ír, hirdetést ellenőriz vagy dokumentumot dolgoz fel. A modult a saját folyamatodhoz és kéréseidhez igazítjuk, nem neked kell alkalmazkodnod hozzá. Ha elkészült, a kollégáid a saját fiókjukkal érik el a TWINX oldalán, külön telepítés nélkül. Ha neked úgy kényelmesebb, asztali appként adjuk át, amelyet minden kolléga telepíthet a saját gépére, vagy beépítjük a weboldaladba. Az adataidat biztonságosan kezeljük, és csak az láthatja őket, akinek hozzáférést adsz. A modul később bővíthető, ahogy a céged igényei nőnek. Az ajánlatot a felmérés után kapod, kötelezettség nélkül.",
   cta: "Ingyenes felmérés",
   close: "Bezárás",
 };

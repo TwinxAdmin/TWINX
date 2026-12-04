@@ -3,6 +3,65 @@
 Minden lépés végén egy bejegyzés. Márk bemásolja a tervező projektbe, ott kerül átvezetésre a terv.
 Sablon: `docs/terv/VISSZAJELZES.md`.
 
+## 2026-12-04 – 11. lépés, kiegészítés: bővebb leírás a futtatási módokhoz (felugró ablak)
+Melyik beszélgetés: Fejlesztés
+Elkészült:
+- `src/lib/site-copy.ts` → `RUN_PLACES[].details`: mindhárom kártyához 4 bekezdéses (≈8–10 sor) leírás; `RUN_PLACE_MORE`
+  („Kattints, és olvass róla bővebben") a kártyák alján. Nincs benne ár, szám, „kredit", technikai részlet.
+- `src/components/site/b/RunPlaceCards.tsx` (új): a kártyák valódi gombok (236 px, egységes), kattintásra felugró ablak;
+  GA4: `run_place_open`, `run_place_cta_click`.
+- `src/components/site/b/InfoDialog.tsx` (új, közös): a „TWINX AI" ablak stílusa és viselkedése (beúszás, Esc / háttér /
+  Bezárás zár, fókuszcsapda, görgetés-zár, „Ingyenes felmérés" → #kapcsolat). Az AppstoreButton változatlan.
+- `page.tsx`: a blokk a RunPlaceCards-ot használja.
+Márknak: a három leírás szövegét átnézni (tervezet). Ellenőrzés: `tsc`, `eslint` hibamentes.
+
+## 2026-12-04 – 11. lépés, kiegészítés: 3 futtatási mód
+Melyik beszélgetés: Fejlesztés
+Márk döntése: a „Saját app vagy oldal" kártya helyére az „Asztali app a cégednek" került, az „Ahol már dolgozol" (Telegram,
+Slack, Excel) kikerült. `RUN_PLACES` most 3 kártya: A TWINX oldalán (Ajánlott kezdés) · Asztali app a cégednek · A saját
+weboldaladba építve. Elrendezés: desktopon egy sor, tableten 2 + 1 középen, mobilon egymás alatt; magasság 196 px.
+Ehhez igazítva a „Mi az egyedi modul?" felsorolása: „…a TWINX oldalán, asztali appként a cégetek gépein vagy a saját
+weboldalatokba építve." Utána (Márk kérése): az „Ajánlott kezdés" címke kikerült (3 egyenrangú kártya, a monitor-ikon a
+2. kártyán), és a „TWINX AI" ablak szövegében a módok: „Ha neked úgy kényelmesebb, asztali appként adjuk át, amelyet minden
+kolléga telepíthet a saját gépére, vagy beépítjük a weboldaladba."
+Ellenőrzés: `tsc`, `eslint` hibamentes.
+
+## 2026-12-04 – 11. lépés: új futtatási mód „Asztali app a cégednek" (D80)
+Melyik beszélgetés: Fejlesztés
+Elkészült:
+- `src/lib/site-copy.ts` → `RUN_PLACES`: 5. kártya, szó szerint a megadott címmel és szöveggel, `icon: "desktop"`; nincs
+  „Hamarosan", az „Ajánlott kezdés" továbbra is csak az elsőn.
+- `src/app/(public)/page.tsx` „Hol fut a modul?": 3 + 2 kártya középre igazítva (desktop), 2 + 2 + 1 (tablet), egymás alatt
+  (mobil); egységes 196 px magasság (mobilon min. 196 px); az asztali kártyán monitor-ikon a címke-sorban (B-akcentszín).
+- Szöveges felsorolás: `WHAT_IS_MODULE` 2. bekezdése: „…a TWINX oldalán, saját appban, asztali appként a cégetek gépein vagy
+  ahol már dolgoztok." (Ez a főoldali „Mi az egyedi modul?" blokk.)
+Hol szerepel még a futtatási módok listája: a kártyák csak a főoldalon vannak (a referencia-landingen és egyedi modul-oldalakon
+nincs ilyen blokk); a „Használod." lépés („ott fut, ahol neked a legjobb") nem sorol fel, változatlan.
+Nem módosítva, döntésre vár: a „TWINX AI" felugró ablak szövege (`APPSTORE_INFO.text`, Márk szó szerinti szövege) is felsorol
+(„saját appba, a weboldaladba vagy oda építjük, ahol már dolgoztok") — kiegészítsük-e az asztali appal.
+Ügynökség marketing-tudásbázisa: nem módosítva. DB / API: nincs változás. Kredit / ár / szám: nincs az új szövegben.
+Ellenőrzés: `tsc`, `eslint` hibamentes; böngészős nézet (1440 / 1024 / 768 / 390 px) Márknál.
+
+## 2026-12-04 – Supabase hivatalos skilljei a repóban
+Melyik beszélgetés: Fejlesztés
+Forrás: `~/skill-parkolo/supabase-agent-skills/skills/` (MIT, © 2026 Supabase). Változtatás nélkül átmásolva, a LICENSE-szel együtt:
+- `.claude/skills/supabase/` (v0.1.2): SKILL.md + references/skill-feedback.md + assets/feedback-issue-template.md + CHANGELOG.
+  Tartalom: alapelvek (friss doksi/changelog ellenőrzése, munka ellenőrzése, ne ismételgessen), RLS minden kitett táblán,
+  biztonsági ellenőrzőlista (user_metadata nem jogosultság, service_role nem kerül kliensbe, nézetek security_invoker,
+  UPDATE-hez SELECT-policy + WITH CHECK, SECURITY DEFINER óvatosan), CLI / MCP / doksi használata, migrációs munkafolyamat, hibakeresés.
+- `.claude/skills/supabase-postgres-best-practices/` (v1.1.1): SKILL.md + 35 szabály a references/ alatt (lekérdezés és indexek,
+  kapcsolatkezelés, RLS és jogosultság, séma, zárolás, adatelérés, monitorozás, FTS/JSONB). Csak leírás és SQL-példa.
+Futtatható szkript: nincs egyik skillben sem (csak .md fájlok). A `.gitignore` nem zárja ki a `.claude/skills` mappát.
+Ütközések a TWINX szabályaival (a CLAUDE.md új „Supabase-skillek" szakasza szerint a mieink érvényesek):
+1. Migráció: a skill szerint `execute_sql`-lel közvetlenül a DB-n kell iterálni, majd `supabase db pull`-lal migrációt generálni,
+   fájlnév `supabase migration new`-val. Nálunk Márk futtatja az SQL-t az SQL Editorban, kézzel írt, additív, újrafuttatható
+   fájl down szkripttel és mentéssel (D51), `supabase/migrations/<ÉÉÉÉHHNNÓÓPPMM>_<nev>.sql` névvel.
+2. Visszajelzés-folyamat: hibás útmutatásnál GitHub-issue nyitását javasolja a supabase/agent-skills repóban — csak Márk
+   kifejezett kérésére.
+3. Kisebb: a példák között van `drop table` (partíció-törlés) és `revoke all … from public` — csak példák; nálunk nincs
+   törlő migráció kérés nélkül, és jogosultság-szűkítés csak külön döntéssel.
+CLAUDE.md: új „Supabase-skillek" szakasz. Kód- és adatbázis-változás nincs.
+
 ## 2026-11-30 – 10. lépés, kiegészítés: fix kérdések a beviteli mező fölött
 Melyik beszélgetés: Fejlesztés
 Márk tesztje (próba-végponttal) működött. Módosítás (`TwinxChat.tsx`): a 4 kezdőkérdés kicsi, visszafogott sávban a
