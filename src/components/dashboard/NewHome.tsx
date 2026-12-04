@@ -4,13 +4,15 @@
 //   • Van modulja: Moduljaim kártyák (fix méret, „⋯" menü).
 //   • Nincs modulja: nagy fehér kártya („Még nincs modulod. Építünk egyet neked."), pulzáló „Időpontot foglalok" gomb
 //     (a lenti foglalási blokkhoz visz) és 3 lépéses idővonal. Besorolatlan felhasználónál (D31) ugyanez + a terv 22 sora.
-//   • Alatta: „Miért érdemes?" (szöveg + MainGoalAnimation) · Legutóbbi munkáim · Irodai fiók („Hamarosan" sorral) · „Tekintsd meg a referenciákat" sor · kapcsolatblokk.
+//   • Alatta: „Miért érdemes?" (szöveg + MainGoalAnimation) · Legutóbbi munkáim · Irodai fiók („Hamarosan" sorral) ·
+//     „Hol fut a modul?" (3 kártya, mint a főoldalon) · „Tekintsd meg a referenciákat" sor · kapcsolatblokk.
 // Az adatok (modulok, munkák) a szerveroldali lekérdezésekből jönnek (dashboard/page.tsx).
 import ModuleCards from "@/components/dashboard/ModuleCards";
 import SilkRibbons from "@/components/site/b/SilkRibbons";
 import MainGoalAnimation from "@/components/custom-module/MainGoalAnimation";
 import { WHY_CUSTOM_MODULE } from "@/lib/site-copy";
 import ContactBlock from "@/components/site/ContactBlock";
+import RunPlaceCards from "@/components/site/b/RunPlaceCards";
 import type { ActivityItem } from "@/components/RecentActivity";
 import { SITE_LINKS, type SiteModule } from "@/lib/site";
 
@@ -131,6 +133,13 @@ export default function NewHome({ name, email, modules, unassigned, works, booki
           <p className="text-[11px] font-semibold uppercase tracking-[1px] text-b-accent-ink">Hamarosan: munka küldése egymásnak</p>
         </a>
       </div>
+
+      {/* Hol fut a modul? — ugyanaz a 3 kártya, mint a főoldalon (Márk kérése 2026-12-04), kattintásra bővebb leírás
+          felugró ablakban; az ablak „Ingyenes felmérés" gombja a lenti kapcsolatblokkhoz görget. */}
+      <section aria-labelledby="twx-run-places-title">
+        <h2 id="twx-run-places-title" className="font-display mb-4 text-[24px] font-bold tracking-[-0.5px] sm:text-[28px]">Hol fut a modul?</h2>
+        <RunPlaceCards />
+      </section>
 
       {/* Referenciák — csak egy átvezető sor (Márk kérése 2026-11-24): a teljes, interaktív bemutató a Referenciák oldalon van. */}
       {/* Sötét sáv (Márk kérése), mint a felső menüsor: krém szöveg, korall gomb. */}

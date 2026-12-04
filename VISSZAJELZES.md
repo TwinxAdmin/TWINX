@@ -3,6 +3,12 @@
 Minden lépés végén egy bejegyzés. Márk bemásolja a tervező projektbe, ott kerül átvezetésre a terv.
 Sablon: `docs/terv/VISSZAJELZES.md`.
 
+## 2026-12-04 – Belépett kezdőlap: „Hol fut a modul?" kártyák
+Melyik beszélgetés: Fejlesztés
+Elkészült: `src/components/dashboard/NewHome.tsx` — a Legutóbbi munkáim / Irodai fiók sor és a Referenciák sáv közé
+bekerült a „Hol fut a modul?" blokk ugyanazzal a `RunPlaceCards` komponenssel (3 kártya + felugró ablak), mint a főoldalon;
+a szöveg közös (`site-copy.ts → RUN_PLACES`). Ellenőrzés: `tsc`, `eslint` hibamentes.
+
 ## 2026-12-04 – 11. lépés, kiegészítés: bővebb leírás a futtatási módokhoz (felugró ablak)
 Melyik beszélgetés: Fejlesztés
 Elkészült:
